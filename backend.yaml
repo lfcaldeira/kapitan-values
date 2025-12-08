@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: amigo-secreto-backend:latest  # imagem local
+          image: docker.io/library/amigo-secreto-backend:latest  # imagem local
           ports:
             - containerPort: 8000
           env:
