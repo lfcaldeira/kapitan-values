@@ -17,6 +17,7 @@ spec:
       containers:
         - name: frontend
           image: docker.io/library/amigo-secreto-frontend:latest  # imagem local
+          imagePullPolicy: Never
           ports:
             - containerPort: 80
           env:
