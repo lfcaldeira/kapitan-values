@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ inventory.parameters.app.name }}
+  namespace: {{ inventory.parameters.env }}
+  labels:
+    site: {{ inventory.parameters.site.name }}
+spec:
+  replicas: {{ inventory.parameters.replicas }}
+  template:
+    spec:
+      containers:
+        - name: app
+          image: {{ inventory.parameters.app.image }}
+          env:
+            - name: SITE_DOMAIN
+              value: {{ inventory.parameters.site.domain }}

@@ -1,0 +1,6 @@
+parameters:
+  env: dev
+  replicas: 1
+  log_level: DEBUG
+  monitoring:
+    enabled: false

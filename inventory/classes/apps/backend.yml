@@ -1,0 +1,10 @@
+parameters:
+  backend:
+    image: "a.empresa.com/backend:v1.2.3"
+    port: 8080
+    replicas: 2
+  kapitan:
+    compile:
+      - input_type: jinja2
+        input_paths: [templates/k8s-deployment.j2]
+        output_path: manifests

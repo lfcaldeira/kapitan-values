@@ -1,0 +1,7 @@
+parameters:
+  site:
+    name: braga
+    type: on-prem
+    datacenter: brg-01
+    domain: braga.internal.empresa.pt
+    kubernetes_cluster: "oc-braga-dev"
