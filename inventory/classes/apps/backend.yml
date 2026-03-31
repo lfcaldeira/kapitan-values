@@ -1,10 +1,29 @@
 parameters:
-  backend:
-    image: "a.empresa.com/backend:v1.2.3"
-    port: 8080
+  app:
+    name: backend
     replicas: 2
+  image:
+    repository: "a.empresa.com/backend"
+    tag: "v1.2.3"
+    pullPolicy: Always
+    port: 8080
+  resources:
+    limits:
+      cpu: 100m
+      memory: 500Mi
+    requests:
+      cpu: 50m
+      memory: 250Mi
+
+  service_port: 8080
+
+  extra_envs:
+    - name: MY_VARIABLE
+      value: my_value
+
+
   kapitan:
     compile:
       - input_type: jinja2
-        input_paths: [templates/k8s-deployment.j2]
+        input_paths: [templates/values.yaml]
         output_path: manifests

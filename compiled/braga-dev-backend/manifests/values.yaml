@@ -1,0 +1,35 @@
+microservice:
+  name: backend
+
+replicaCount: 1
+
+image:
+  repository: a.empresa.com/backend
+  pullPolicy: Always
+  tag: "v1.2.3"
+
+podLabels:
+  sidecar.istio.io/inject: "true"
+  site: braga
+  env: dev
+
+podAnnotations: {}
+
+resources:
+  limits:
+    cpu: 100m
+    memory: 500Mi
+  requests:
+    cpu: 50m
+    memory: 250Mi
+
+service:
+  port: 8080
+
+env: 
+  - name: SITE_LOCATION
+    value: "braga"
+  - name: CLOUD_PROVIDER
+    value: "on-prem"
+- name: MY_VARIABLE
+    value: "my_value"

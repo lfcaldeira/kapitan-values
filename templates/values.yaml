@@ -1,0 +1,37 @@
+microservice:
+  name: {{ inventory.parameters.app.name }}
+
+replicaCount: {{ inventory.parameters.replicas | default(1) }}
+
+image:
+  repository: {{ inventory.parameters.image.repository }}
+  pullPolicy: {{ inventory.parameters.image.pull_policy | default('Always') }}
+  tag: "{{ inventory.parameters.image.tag }}"
+
+podLabels:
+  sidecar.istio.io/inject: "true"
+  site: {{ inventory.parameters.site.name }}
+  env: {{ inventory.parameters.env }}
+
+podAnnotations: {}
+
+resources:
+  limits:
+    cpu: {{ inventory.parameters.resources.limits.cpu }}
+    memory: {{ inventory.parameters.resources.limits.memory }}
+  requests:
+    cpu: {{ inventory.parameters.resources.requests.cpu }}
+    memory: {{ inventory.parameters.resources.requests.memory }}
+
+service:
+  port: {{ inventory.parameters.service_port | default(8080) }}
+
+env: 
+  - name: SITE_LOCATION
+    value: "{{ inventory.parameters.site.name }}"
+  - name: CLOUD_PROVIDER
+    value: "{{ inventory.parameters.site.cloud_provider | default('on-prem') }}"
+  {% for e in inventory.parameters.extra_envs | default([]) -%}
+  - name: {{ e.name }}
+    value: "{{ e.value }}"
+  {% endfor %}

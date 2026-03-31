@@ -1,0 +1,15 @@
+classes:
+  - sites.braga
+  - envs.tst
+  - apps.backend
+
+parameters:
+  # Identificador único deste deployment
+  target_name: braga-tst-backend
+  kapitan:
+    vars:
+      target: ${target_name}
+  
+  # Se precisares de um "ajuste fino" só para este caso:
+  backend:
+    custom_warmup_delay: 30

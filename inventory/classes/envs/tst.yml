@@ -1,0 +1,6 @@
+parameters:
+  env: tst
+  replicas: 45
+  log_level: DEBUG
+  monitoring:
+    enabled: false
