@@ -6,7 +6,7 @@ replicaCount: 45
 image:
   repository: a.empresa.com/backend
   pullPolicy: Always
-  tag: "v1.2.3"
+  tag: "latest"
 
 podLabels:
   sidecar.istio.io/inject: "true"
@@ -17,7 +17,7 @@ podAnnotations: {}
 
 resources:
   limits:
-    cpu: 100m
+    cpu: 50m
     memory: 500Mi
   requests:
     cpu: 50m

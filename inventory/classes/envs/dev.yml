@@ -4,3 +4,11 @@ parameters:
   log_level: DEBUG
   monitoring:
     enabled: false
+  resources:
+    limits:
+      cpu: 10m
+      memory: 500Mi
+    requests:
+      cpu: 50m
+      memory: 250Mi
+

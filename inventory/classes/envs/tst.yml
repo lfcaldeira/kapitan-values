@@ -2,5 +2,15 @@ parameters:
   env: tst
   replicas: 45
   log_level: DEBUG
+  image:
+    tag: latest
   monitoring:
     enabled: false
+  resources:
+    limits:
+      cpu: 50m
+      memory: 500Mi
+    requests:
+      cpu: 50m
+      memory: 250Mi
+
